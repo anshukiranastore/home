@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Anshu Kirana Store – Order on WhatsApp</title>
+<meta name="claude:search" content="Online grocery ordering page for Anshu Kirana Store, a neighbourhood kirana shop in Gorakhpur. Browse rice, atta, dal, oil, spices and household items in Hindi or English, add them to a cart and send the order to the shop on WhatsApp. Works like a simple mobile app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f0;--surface:#fff;--ink:#1c2a20;--mute:#5d6b61;--line:#dfe3d6;--green:#14532d;--green-ink:#fff;--gold:#f2b705;--gold-ink:#2b2100;--wa:#128c4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#111812;--surface:#19231b;--ink:#e8efe6;--mute:#9db0a1;--line:#2b3a2e;--green:#1f6b3b;--wa:#1aa75d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111812;--surface:#19231b;--ink:#e8efe6;--mute:#9db0a1;--line:#2b3a2e;--green:#1f6b3b;--wa:#1aa75d}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Hind,system-ui,sans-serif;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--green);z-index:30}
+header{background:var(--green);color:var(--green-ink);padding:18px 16px 20px}
+.wrap{max-width:640px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{font:400 30px/1.15 "Yatra One",Hind,serif;margin:0}
+.sub{margin:4px 0 0;opacity:.85;font-size:14px}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.55);border-radius:99px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:inherit;font:600 13px Hind,sans-serif;padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px 8px}
+input,textarea{width:100%;font:500 16px Hind,sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips button{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px Hind,sans-serif;padding:5px 14px;border-radius:99px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+h2{font:700 15px Hind,sans-serif;color:var(--mute);margin:22px 16px 4px}
+.list{background:var(--surface);border-block:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .nm{flex:1;min-width:0}
+.row b{display:block;font-weight:600}
+.row small{color:var(--mute);font-size:14px}
+.add{border:1.5px solid var(--green);color:var(--green);background:none;font:700 14px Hind,sans-serif;border-radius:8px;padding:6px 18px;cursor:pointer}
+:root[data-theme="dark"] .add{color:#8fd4a8;border-color:#8fd4a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .add{color:#8fd4a8;border-color:#8fd4a8}}
+.step{display:flex;align-items:center;background:var(--green);color:var(--green-ink);border-radius:8px}
+.step button{background:none;border:0;color:inherit;font:700 20px Hind,sans-serif;width:36px;height:34px;cursor:pointer}
+.step input{width:46px;height:34px;padding:0;border:0;border-radius:0;background:rgba(255,255,255,.18);color:inherit;text-align:center;font:700 16px Hind,sans-serif;-moz-appearance:textfield}.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.unit{font:600 14px Hind,sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:3px 6px;margin-top:3px;max-width:100%}
+.empty{padding:28px 16px;color:var(--mute);text-align:center}
+.cust{padding:0 16px;margin-top:22px}.panel .cust{padding:0}.crow{display:flex;gap:8px}.crow input{flex:1;min-width:0}.crow .add{flex:none;background:var(--surface)}
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.cartbar button,.send{display:flex;width:100%;max-width:640px;margin:0 auto;justify-content:space-between;align-items:center;border:0;border-radius:12px;background:var(--gold);color:var(--gold-ink);font:700 17px Hind,sans-serif;padding:13px 18px;cursor:pointer;text-decoration:none}
+.cartbar button[disabled]{background:var(--line);color:var(--mute);cursor:default}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.ph{display:flex;justify-content:space-between;align-items:center}
+.ph h3{margin:0;font:400 22px "Yatra One",Hind,serif}
+.x{background:none;border:0;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;padding:4px 8px}
+.panel .list{margin:12px -16px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.mode{display:flex;gap:8px}
+.mode label{flex:1;margin:0;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--surface);cursor:pointer;font-weight:600}
+.mode input{width:auto;margin-right:6px}
+.send{background:var(--wa);color:#fff;justify-content:center;margin-top:18px}
+.note{color:var(--mute);font-size:13px;margin:8px 0 0;text-align:center}
+.clear{background:none;border:0;color:var(--mute);font:600 14px Hind,sans-serif;text-decoration:underline;cursor:pointer;display:block;margin:12px auto 0}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div><h1 id="shop"></h1><p class="sub" id="tag"></p></div>
+<div class="lang" role="group" aria-label="Language"><button data-l="hi">हिंदी</button><button data-l="en">English</button></div>
+</div></header>
+<div class="bar"><div class="wrap">
+<input id="q" type="search" autocomplete="off">
+<div class="chips" id="chips"></div>
+</div></div>
+<main class="wrap" id="main"></main>
+<section class="wrap cust"><label for="cu2" id="l-cu2"></label><div class="crow"><input id="cu2" maxlength="80" autocomplete="off"><button class="add" id="cadd2"></button></div></section>
+<div class="cartbar"><button id="open" disabled></button></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ct"><div class="panel">
+<div class="ph"><h3 id="ct"></h3><button class="x" id="close" aria-label="Close">×</button></div>
+<div class="list" id="items"></div>
+<div class="cust"><label for="cu" id="l-cu"></label><div class="crow"><input id="cu" maxlength="80" autocomplete="off"><button class="add" id="cadd"></button></div></div>
+<label for="nm" id="l-nm"></label><input id="nm" autocomplete="name">
+<label id="l-mode"></label>
+<div class="mode"><label><input type="radio" name="m" value="d" checked><span id="m-d"></span></label><label><input type="radio" name="m" value="p"><span id="m-p"></span></label></div>
+<div id="addrbox"><label for="ad" id="l-ad"></label><textarea id="ad" rows="2" autocomplete="street-address"></textarea></div>
+<a class="send" id="send" target="_blank" rel="noopener"></a>
+<p class="note" id="note"></p>
+<button class="clear" id="clear"></button>
+</div></div>
+
+<script>
+// ---- Shop settings: change these ----
+var SHOP_PHONE = "918707343361"; // country code + number, no + or spaces
+var SHOP_EN = "Anshu Kirana Store", SHOP_HI = "अंशु किराना स्टोर";
+// Product format: category | English | Hindi | unit
+var RAW = [
+"grain|Rice|चावल|1 kg","grain|Wheat atta|गेहूं का आटा|5 kg","grain|Besan|बेसन|500 g","grain|Suji|सूजी|500 g","grain|Poha|पोहा|500 g",
+"dal|Arhar dal|अरहर दाल|1 kg","dal|Moong dal|मूंग दाल|1 kg","dal|Masoor dal|मसूर दाल|1 kg","dal|Chana dal|चना दाल|1 kg","dal|Rajma|राजमा|500 g",
+"oil|Mustard oil|सरसों का तेल|1 L","oil|Refined oil|रिफाइंड तेल|1 L","oil|Ghee|घी|500 ml",
+"spice|Turmeric powder|हल्दी पाउडर|100 g","spice|Red chilli powder|लाल मिर्च पाउडर|100 g","spice|Coriander powder|धनिया पाउडर|100 g","spice|Garam masala|गरम मसाला|50 g","spice|Salt|नमक|1 kg","spice|Sugar|चीनी|1 kg","spice|Tea leaves|चाय पत्ती|250 g",
+"dairy|Paneer|पनीर|200 g","dairy|Curd|दही|400 g","dairy|Butter|मक्खन|100 g",
+"snack|Biscuits|बिस्किट|1 packet","snack|Namkeen|नमकीन|1 packet","snack|Noodles|नूडल्स|1 packet","snack|Rusk|रस्क|1 packet",
+"dry|Almonds|बादाम|250 g","dry|Cashew|काजू|250 g","dry|Raisins|किशमिश|250 g",
+"care|Bathing soap|नहाने का साबुन|1 piece","care|Shampoo|शैम्पू|1 bottle","care|Toothpaste|टूथपेस्ट|1 tube",
+"home|Detergent powder|डिटर्जेंट पाउडर|1 kg","home|Dishwash bar|बर्तन धोने का साबुन|1 piece","home|Agarbatti|अगरबत्ती|1 packet"
+].map(function(s,i){var a=s.split("|");return{id:i,c:a[0],en:a[1],hi:a[2],u:a[3]}});
+var CATS={all:["All","सभी"],grain:["Atta & rice","आटा, चावल"],dal:["Dal","दाल"],oil:["Oil & ghee","तेल, घी"],spice:["Masale & basics","मसाले"],dairy:["Dairy","डेयरी"],snack:["Snacks","नाश्ता"],dry:["Dry fruits","मेवे"],care:["Personal care","पर्सनल केयर"],home:["Household","घरेलू सामान"]};
+var T={
+tag:["Trusted neighbourhood grocery since 1975","1975 से आपका भरोसेमंद किराना"],
+search:["Search items","सामान खोजें"],add:["Add","जोड़ें"],none:["No items found. Try another word.","कुछ नहीं मिला। दूसरा शब्द आज़माएं।"],
+view:["View order","ऑर्डर देखें"],items:["items","सामान"],ct:["Your order","आपका ऑर्डर"],
+nm:["Your name","आपका नाम"],mode:["How do you want it?","कैसे चाहिए?"],d:["Home delivery","होम डिलीवरी"],p:["I will pick up","मैं ले जाऊंगा"],
+ad:["Delivery address","डिलीवरी का पता"],send:["Send order on WhatsApp","WhatsApp पर ऑर्डर भेजें"],
+note:["The shop will confirm prices and delivery time on WhatsApp.","दुकान WhatsApp पर दाम और समय बताएगी।"],clear:["Clear order","ऑर्डर खाली करें"],
+hello:["Hello! I want to order:","नमस्ते! मुझे ये सामान चाहिए:"],nameL:["Name","नाम"],deliv:["Home delivery","होम डिलीवरी"],pick:["Pick up from shop","दुकान से ले जाऊंगा"],addrL:["Address","पता"],thanks:["Thank you!","धन्यवाद!"],remove:["Remove","हटाएं"],other:["Extra item","अन्य सामान"],cust:["Not in the list? Type it here","लिस्ट में नहीं है? यहां लिखें"],custph:["e.g. Colgate toothpaste 2","जैसे: कोलगेट टूथपेस्ट 2"],addc:["Add to order","ऑर्डर में जोड़ें"],addq:["Add this to my order:","इसे ऑर्डर में जोड़ें:"]};
+var lang="hi", cat="all", cart={}, units={}, custom=[], form={name:"",addr:"",mode:"d"};
+var $=function(i){return document.getElementById(i)};
+var L=function(k){return T[k][lang==="hi"?1:0]};
+try{var s=JSON.parse(localStorage.getItem("anshu-order")||"{}");if(s.cart)cart=s.cart;if(s.form)form=s.form;if(s.lang)lang=s.lang;if(s.units)units=s.units;if(s.custom)custom=s.custom}catch(e){}
+function save(){try{localStorage.setItem("anshu-order",JSON.stringify({cart:cart,form:form,lang:lang,units:units,custom:custom}))}catch(e){}}
+function nameOf(p){return lang==="hi"?p.hi:p.en}
+function unitOf(p){return units[p.id]||p.u}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function afterCustom(){save();renderBar();renderCart();if(!count())closeSheet()}
+function addCustom(v){v=(v||"").trim().slice(0,80);if(!v)return;custom.push(v);afterCustom()}
+function opts(p){var m=p.u.match(/^(\d+)\s*(kg|g|L|ml)$/);if(!m)return null;
+ var o=(m[2]==="L"||m[2]==="ml")?["250 ml","500 ml","1 L","2 L","5 L"]:(m[2]==="g"&&+m[1]<=100)?["50 g","100 g","250 g","500 g","1 kg"]:["250 g","500 g","1 kg","2 kg","5 kg"];
+ if(o.indexOf(p.u)<0)o.push(p.u);return o}
+function unitHTML(p){var o=opts(p);if(!o)return '<small>'+p.u+'</small>';
+ return '<select class="unit" data-unit="'+p.id+'" aria-label="Pack size">'+o.map(function(x){return '<option'+(x===unitOf(p)?' selected':'')+'>'+x+'</option>'}).join("")+'</select>'}
+function count(){var n=0;for(var k in cart)n+=cart[k];return n+custom.length}
+function stepper(p){var q=cart[p.id]||0;
+ if(!q)return '<button class="add" data-add="'+p.id+'">'+L("add")+'</button>';
+ return '<div class="step"><button data-dec="'+p.id+'" aria-label="−">−</button><input type="number" inputmode="numeric" min="0" max="99" value="'+q+'" data-qty="'+p.id+'" aria-label="Quantity"><button data-add="'+p.id+'" aria-label="+">+</button></div>'}
+function rowHTML(p){return '<div class="row"><div class="nm"><b>'+nameOf(p)+'</b>'+unitHTML(p)+'</div>'+stepper(p)+'</div>'}
+function renderList(){
+ var q=$("q").value.trim().toLowerCase(), out="", any=false;
+ Object.keys(CATS).filter(function(c){return c!=="all"&&(cat==="all"||cat===c)}).forEach(function(c){
+  var ps=RAW.filter(function(p){return p.c===c&&(!q||p.en.toLowerCase().indexOf(q)>-1||p.hi.indexOf(q)>-1)});
+  if(!ps.length)return;any=true;
+  out+='<h2>'+CATS[c][lang==="hi"?1:0]+'</h2><div class="list">'+ps.map(rowHTML).join("")+'</div>'});
+ var raw=$("q").value.trim();$("main").innerHTML=any?out:'<p class="empty">'+L("none")+(raw?'<br><br><button class="add" data-addq="1">'+L("addq")+' “'+esc(raw)+'”</button>':'')+'</p>'}
+function renderChips(){$("chips").innerHTML=Object.keys(CATS).map(function(c){return '<button data-cat="'+c+'" aria-pressed="'+(c===cat)+'">'+CATS[c][lang==="hi"?1:0]+'</button>'}).join("")}
+function renderBar(){var n=count(),b=$("open");b.disabled=!n;
+ b.innerHTML=n?'<span>'+L("view")+'</span><span>'+n+' '+L("items")+'</span>':'<span>'+L("view")+'</span><span>0</span>'}
+function cartItems(){return RAW.filter(function(p){return cart[p.id]})}
+function renderCart(){
+ $("items").innerHTML=cartItems().map(rowHTML).join("")+custom.map(function(c,i){return '<div class="row"><div class="nm"><b>'+esc(c)+'</b><small>'+L("other")+'</small></div><button class="add" data-rmc="'+i+'">'+L("remove")+'</button></div>'}).join("");
+ $("send").href="https://wa.me/"+SHOP_PHONE+"?text="+encodeURIComponent(message());
+ $("addrbox").style.display=form.mode==="d"?"":"none"}
+function message(){
+ var l=[L("hello"),""];cartItems().forEach(function(p,i){l.push((i+1)+". "+nameOf(p)+" – "+cart[p.id]+" × "+unitOf(p))});
+ var n0=cartItems().length;custom.forEach(function(c,i){l.push((n0+i+1)+". "+c)});l.push("");if(form.name)l.push(L("nameL")+": "+form.name);
+ l.push(form.mode==="d"?L("deliv"):L("pick"));
+ if(form.mode==="d"&&form.addr)l.push(L("addrL")+": "+form.addr);
+ l.push("",L("thanks"));return l.join("\n")}
+function text(){
+ $("shop").textContent=lang==="hi"?SHOP_HI:SHOP_EN;$("tag").textContent=L("tag");$("q").placeholder=L("search");
+ $("ct").textContent=L("ct");$("l-nm").textContent=L("nm");$("l-mode").textContent=L("mode");$("m-d").textContent=L("d");$("m-p").textContent=L("p");
+ $("l-ad").textContent=L("ad");$("l-cu").textContent=$("l-cu2").textContent=L("cust");$("cu").placeholder=$("cu2").placeholder=L("custph");$("cadd").textContent=$("cadd2").textContent=L("addc");$("send").textContent=L("send");$("note").textContent=L("note");$("clear").textContent=L("clear");
+ document.documentElement.lang=lang;
+ document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)});
+ renderChips();renderList();renderBar();renderCart()}
+function change(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];save();renderList();renderBar();renderCart();if(!count())closeSheet()}
+function closeSheet(){$("sheet").classList.remove("open")}
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-add],[data-dec],[data-cat],[data-l],[data-addq],[data-rmc]");if(!t)return;
+ if(t.dataset.addq!==undefined){addCustom($("q").value);$("q").value="";renderList()}
+ else if(t.dataset.rmc!==undefined){custom.splice(+t.dataset.rmc,1);afterCustom()}
+ else if(t.dataset.add!==undefined)change(+t.dataset.add,1);
+ else if(t.dataset.dec!==undefined)change(+t.dataset.dec,-1);
+ else if(t.dataset.cat){cat=t.dataset.cat;renderChips();renderList()}
+ else if(t.dataset.l){lang=t.dataset.l;save();text()}});
+document.addEventListener("change",function(e){var t=e.target;
+ if(t.dataset.qty!==undefined){var v=Math.min(99,Math.floor(+t.value));if(v>0)cart[t.dataset.qty]=v;else delete cart[t.dataset.qty]}
+ else if(t.dataset.unit!==undefined){units[t.dataset.unit]=t.value}
+ else return;
+ save();renderList();renderBar();renderCart();if(!count())closeSheet()});
+$("q").addEventListener("input",renderList);
+$("open").onclick=function(){renderCart();$("sheet").classList.add("open")};
+$("close").onclick=closeSheet;
+$("sheet").addEventListener("click",function(e){if(e.target===this)closeSheet()});
+$("clear").onclick=function(){cart={};custom=[];save();renderList();renderBar();renderCart();closeSheet()};
+$("nm").oninput=function(){form.name=this.value;save();renderCart()};
+$("ad").oninput=function(){form.addr=this.value;save();renderCart()};
+document.querySelectorAll('input[name="m"]').forEach(function(r){r.onchange=function(){form.mode=this.value;save();renderCart()}});
+$("nm").value=form.name||"";$("ad").value=form.addr||"";
+document.querySelectorAll('input[name="m"]').forEach(function(r){r.checked=r.value===form.mode});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
+[["cu","cadd"],["cu2","cadd2"]].forEach(function(a){function go(){addCustom($(a[0]).value);$(a[0]).value=""}$(a[1]).onclick=go;$(a[0]).addEventListener("keydown",function(e){if(e.key==="Enter")go()})});
+text();
+</script>
+</body>
+</html>

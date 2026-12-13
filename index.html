@@ -5,6 +5,11 @@
 <title>Anshu Kirana Store – Order on WhatsApp</title>
 <meta name="claude:search" content="Online grocery ordering page for Anshu Kirana Store, a neighbourhood kirana shop in Gorakhpur. Browse rice, atta, dal, oil, spices and household items in Hindi or English, add them to a cart and send the order to the shop on WhatsApp. Works like a simple mobile app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://anshukiranastore.github.io/home/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anshu Kirana Store – Order on WhatsApp">
+<meta property="og:description" content="Trusted neighbourhood grocery since 1975. Pick your items and send the order on WhatsApp.">
+<meta property="og:url" content="https://anshukiranastore.github.io/home/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
@@ -45,6 +50,15 @@ h2{font:700 15px Hind,sans-serif;color:var(--mute);margin:22px 16px 4px}
 .step input{width:46px;height:34px;padding:0;border:0;border-radius:0;background:rgba(255,255,255,.18);color:inherit;text-align:center;font:700 16px Hind,sans-serif;-moz-appearance:textfield}.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.unit{font:600 14px Hind,sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:3px 6px;margin-top:3px;max-width:100%}
 .empty{padding:28px 16px;color:var(--mute);text-align:center}
 .cust{padding:0 16px;margin-top:22px}.panel .cust{padding:0}.crow{display:flex;gap:8px}.crow input{flex:1;min-width:0}.crow .add{flex:none;background:var(--surface)}
+.foot{max-width:640px;margin:26px auto 0;padding:0 16px;text-align:center;color:var(--mute);font-size:14px}.foot a{color:var(--ink);font-weight:700}.foot p{margin:4px 0 0;word-break:break-all}
+.foot .copy{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;word-break:normal}
+header{background:radial-gradient(circle at 92% -25%,rgba(242,183,5,.4),transparent 52%),var(--green);border-bottom:6px solid var(--gold)}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.trust span{background:rgba(255,255,255,.15);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600}
+.acts{display:flex;gap:8px;margin-top:14px}.acts a{flex:1;text-align:center;padding:10px 6px;border-radius:10px;font:700 15px Hind,sans-serif;text-decoration:none;background:var(--gold);color:var(--gold-ink)}.acts a.alt{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.score{display:flex;align-items:center;gap:10px;margin:8px 16px 0}.score b{font:400 42px/1 "Yatra One",Hind,serif}.stars{color:#e0a100;letter-spacing:2px}
+.rv{background:var(--surface);border-left:5px solid var(--gold);padding:14px 16px;margin:12px 16px 0;border-radius:0 12px 12px 0}.rv p{margin:6px 0;font-size:17px}.rv small{color:var(--mute)}
+.rlinks{display:flex;gap:16px;margin:12px 16px 0;flex-wrap:wrap}.rlinks a{color:var(--ink);font-weight:700}
+.contact{margin:28px 16px 0;background:var(--green);color:#fff;border-radius:14px;padding:18px;border-top:6px solid var(--gold)}.contact h3{font:400 24px "Yatra One",Hind,serif;margin:0 0 6px}.contact p{margin:8px 0}.contact a:not(.btn){color:var(--gold);font-weight:700}.contact .acts a{color:var(--gold-ink)}.contact .acts a.alt{color:#fff}
 .cartbar{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
 .cartbar button,.send{display:flex;width:100%;max-width:640px;margin:0 auto;justify-content:space-between;align-items:center;border:0;border-radius:12px;background:var(--gold);color:var(--gold-ink);font:700 17px Hind,sans-serif;padding:13px 18px;cursor:pointer;text-decoration:none}
 .cartbar button[disabled]{background:var(--line);color:var(--mute);cursor:default}
@@ -68,13 +82,22 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
 <header><div class="wrap top">
 <div><h1 id="shop"></h1><p class="sub" id="tag"></p></div>
 <div class="lang" role="group" aria-label="Language"><button data-l="hi">हिंदी</button><button data-l="en">English</button></div>
-</div></header>
+</div><div class="wrap"><div class="trust" id="trust"></div><div class="acts"><a id="a-call" href="tel:+918707343361"></a><a id="a-wa" class="alt" href="https://wa.me/918707343361" target="_blank" rel="noopener"></a><a id="a-map" class="alt" href="https://maps.google.com/maps?cid=7870558262520224435" target="_blank" rel="noopener"></a></div></div></header>
 <div class="bar"><div class="wrap">
 <input id="q" type="search" autocomplete="off">
 <div class="chips" id="chips"></div>
 </div></div>
 <main class="wrap" id="main"></main>
 <section class="wrap cust"><label for="cu2" id="l-cu2"></label><div class="crow"><input id="cu2" maxlength="80" autocomplete="off"><button class="add" id="cadd2"></button></div></section>
+<section class="wrap"><h2 id="h-rev"></h2>
+<div class="score"><b>5.0</b><span class="stars" aria-hidden="true">★★★★★</span><small id="rcount"></small></div>
+<div class="rv"><span class="stars" aria-hidden="true">★★★★★</span><p>Best shop in this area, please visit this shop and get the goods at genuine rates. WhatsApp order is also acceptable.</p><small>Shahban Ali, on Google</small></div>
+<div class="rlinks"><a id="rall" href="https://maps.google.com/maps?cid=7870558262520224435" target="_blank" rel="noopener"></a><a id="rwrite" href="https://search.google.com/local/writereview?placeid=ChIJ3_li6RlFkTkRs5qILQrXOW0" target="_blank" rel="noopener"></a></div></section>
+<section class="wrap"><div class="contact"><h3 id="h-ct"></h3><p id="doubt"></p>
+<p><b id="c-addr"></b><br><span id="c-near"></span></p>
+<p><span id="c-phl"></span><a href="tel:+918707343361">087073 43361</a></p><p id="c-hrs"></p>
+<div class="acts"><a class="btn" id="b-call" href="tel:+918707343361"></a><a class="btn alt" id="b-dir" href="https://maps.google.com/maps?cid=7870558262520224435" target="_blank" rel="noopener"></a></div></div></section>
+<footer class="foot"><a id="share" target="_blank" rel="noopener"></a><p id="url"></p><p id="copy" class="copy"></p></footer>
 <div class="cartbar"><button id="open" disabled></button></div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ct"><div class="panel">
@@ -94,6 +117,7 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
 // ---- Shop settings: change these ----
 var SHOP_PHONE = "918707343361"; // country code + number, no + or spaces
 var SHOP_EN = "Anshu Kirana Store", SHOP_HI = "अंशु किराना स्टोर";
+var SITE_URL = "https://anshukiranastore.github.io/home/";
 // Product format: category | English | Hindi | unit
 var RAW = [
 "grain|Rice|चावल|1 kg","grain|Wheat atta|गेहूं का आटा|5 kg","grain|Besan|बेसन|500 g","grain|Suji|सूजी|500 g","grain|Poha|पोहा|500 g",
@@ -108,6 +132,12 @@ var RAW = [
 ].map(function(s,i){var a=s.split("|");return{id:i,c:a[0],en:a[1],hi:a[2],u:a[3]}});
 var CATS={all:["All","सभी"],grain:["Atta & rice","आटा, चावल"],dal:["Dal","दाल"],oil:["Oil & ghee","तेल, घी"],spice:["Masale & basics","मसाले"],dairy:["Dairy","डेयरी"],snack:["Snacks","नाश्ता"],dry:["Dry fruits","मेवे"],care:["Personal care","पर्सनल केयर"],home:["Household","घरेलू सामान"]};
 var T={
+copy:["All rights reserved.","सर्वाधिकार सुरक्षित।"],
+call:["Call us","कॉल करें"],wa:["WhatsApp","WhatsApp"],map:["Google Maps","गूगल मैप्स"],grev:["Google reviews","Google रिव्यू"],since:["Since 1975","1975 से"],hrs:["Open 6 AM – 10 PM daily","रोज़ सुबह 6 – रात 10 बजे"],
+hrev:["What our customers say","हमारे ग्राहक क्या कहते हैं"],rcount:["88 reviews on Google","Google पर 88 रिव्यू"],rall:["Read all reviews","सभी रिव्यू पढ़ें"],rwrite:["Write a review","रिव्यू लिखें"],
+hct:["Visit or call us","दुकान पर आएं या कॉल करें"],doubt:["Any doubt about an item, price or delivery? Feel free to call us. We are happy to help.","सामान, दाम या डिलीवरी में कोई शंका हो तो बेझिझक कॉल करें। हम मदद के लिए तैयार हैं।"],
+addr:["Anshu Kirana Store, Netaji Subhash Chandra Bose Nagar Colony, Rajendra Nagar, Gorakhpur, Uttar Pradesh 273015","अंशु किराना स्टोर, नेताजी सुभाष चंद्र बोस नगर कॉलोनी, राजेंद्र नगर, गोरखपुर, उत्तर प्रदेश 273015"],near:["Near Gorakhnath Mandir and Ram Lila Ground","गोरखनाथ मंदिर और रामलीला ग्राउंड के पास"],phone:["Phone: ","फ़ोन: "],hrs2:["Open every day, 6 AM to 10 PM","रोज़ खुला: सुबह 6 से रात 10 बजे तक"],
+share:["Share this app on WhatsApp","यह ऐप WhatsApp पर शेयर करें"],sharemsg:["Order groceries from Anshu Kirana Store on WhatsApp:","अंशु किराना स्टोर से WhatsApp पर सामान ऑर्डर करें:"],
 tag:["Trusted neighbourhood grocery since 1975","1975 से आपका भरोसेमंद किराना"],
 search:["Search items","सामान खोजें"],add:["Add","जोड़ें"],none:["No items found. Try another word.","कुछ नहीं मिला। दूसरा शब्द आज़माएं।"],
 view:["View order","ऑर्डर देखें"],items:["items","सामान"],ct:["Your order","आपका ऑर्डर"],
@@ -161,6 +191,11 @@ function text(){
  $("ct").textContent=L("ct");$("l-nm").textContent=L("nm");$("l-mode").textContent=L("mode");$("m-d").textContent=L("d");$("m-p").textContent=L("p");
  $("l-ad").textContent=L("ad");$("l-cu").textContent=$("l-cu2").textContent=L("cust");$("cu").placeholder=$("cu2").placeholder=L("custph");$("cadd").textContent=$("cadd2").textContent=L("addc");$("send").textContent=L("send");$("note").textContent=L("note");$("clear").textContent=L("clear");
  document.documentElement.lang=lang;
+ $("trust").innerHTML=["★ 5.0 · 88 "+L("grev"),L("since"),L("hrs")].map(function(x){return '<span>'+x+'</span>'}).join("");
+ var ids={"a-call":"call","a-wa":"wa","a-map":"map","h-rev":"hrev","rcount":"rcount","rall":"rall","rwrite":"rwrite","h-ct":"hct","doubt":"doubt","c-addr":"addr","c-near":"near","c-phl":"phone","c-hrs":"hrs2","b-call":"call","b-dir":"map"};
+ for(var k in ids)$(k).textContent=L(ids[k]);
+ $("share").textContent=L("share");
+ $("copy").textContent="© "+new Date().getFullYear()+" "+(lang==="hi"?SHOP_HI:SHOP_EN)+", "+L("since")+". "+L("copy");$("share").href="https://wa.me/?text="+encodeURIComponent(L("sharemsg")+" "+SITE_URL);$("url").textContent=SITE_URL.replace("https://","");
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===lang)});
  renderChips();renderList();renderBar();renderCart()}
 function change(id,d){cart[id]=Math.max(0,(cart[id]||0)+d);if(!cart[id])delete cart[id];save();renderList();renderBar();renderCart();if(!count())closeSheet()}

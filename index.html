@@ -49,6 +49,7 @@ h2{font:700 15px Hind,sans-serif;color:var(--mute);margin:22px 16px 4px}
 .step button{background:none;border:0;color:inherit;font:700 20px Hind,sans-serif;width:36px;height:34px;cursor:pointer}
 .step input{width:46px;height:34px;padding:0;border:0;border-radius:0;background:rgba(255,255,255,.18);color:inherit;text-align:center;font:700 16px Hind,sans-serif;-moz-appearance:textfield}.step input::-webkit-outer-spin-button,.step input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.unit{font:600 14px Hind,sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:3px 6px;margin-top:3px;max-width:100%}
 .empty{padding:28px 16px;color:var(--mute);text-align:center}
+.oos{color:var(--mute);font-weight:600;font-size:14px}
 .cust{padding:0 16px;margin-top:22px}.panel .cust{padding:0}.crow{display:flex;gap:8px}.crow input{flex:1;min-width:0}.crow .add{flex:none;background:var(--surface)}
 .foot{max-width:640px;margin:26px auto 0;padding:0 16px;text-align:center;color:var(--mute);font-size:14px}.foot a{color:var(--ink);font-weight:700}.foot p{margin:4px 0 0;word-break:break-all}
 .foot .copy{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;word-break:normal}
@@ -60,6 +61,14 @@ header{background:radial-gradient(circle at 92% -25%,rgba(242,183,5,.4),transpar
 .score{display:flex;align-items:center;gap:10px;margin:8px 16px 0}.score b{font:400 42px/1 "Yatra One",Hind,serif}.stars{color:#e0a100;letter-spacing:2px}
 .rv{background:var(--surface);border-left:5px solid var(--gold);padding:14px 16px;margin:12px 16px 0;border-radius:0 12px 12px 0}.rv p{margin:6px 0;font-size:17px}.rv small{color:var(--mute)}
 .rlinks{display:flex;gap:16px;margin:12px 16px 0;flex-wrap:wrap}.rlinks a{color:var(--ink);font-weight:700}
+.rc{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 16px 0}.av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 18px Hind,sans-serif}.rc .who{font-weight:700}.rc .dt{color:var(--mute);font-size:13px}.rc p{margin:6px 0 0}.rc .tr{color:var(--mute);font-size:14px;font-style:italic}.rail{display:flex;gap:12px;overflow-x:auto;padding:12px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rail::-webkit-scrollbar{display:none}.rail .rc{flex:none;width:min(78vw,300px);margin:0;align-items:flex-start}
+section[id]{scroll-margin-top:120px}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:12px}.nav a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.1)}
+.blk{background:var(--surface);border-block:1px solid var(--line);padding:14px 16px}.blk p{margin:0}.kick{margin-bottom:6px!important;font-weight:700;letter-spacing:.04em;font-size:13px;color:var(--mute);text-transform:uppercase}
+.row2{padding:12px 16px;border-top:1px solid var(--line)}.row2:first-child{border-top:0}.row2 b{display:block;color:var(--mute);font-size:13px;font-weight:600}.hrs summary{cursor:pointer;font-weight:600}#days .d{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line)}
+.gal a{flex:none;width:min(78vw,300px)}.gal img{width:100%;height:200px;object-fit:cover;border-radius:12px;display:block;background:var(--line)}
+.cta{margin:28px 16px 0;background:var(--gold);color:var(--gold-ink);border-radius:14px;padding:18px}.cta h3{font:400 24px "Yatra One",Hind,serif;margin:0 0 6px}.cta p{margin:0}.cta .acts a{background:var(--green);color:#fff}.cta .acts a.alt{background:transparent;color:var(--gold-ink);border:1.5px solid var(--gold-ink)}
+.qlinks{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}.qlinks a{color:var(--ink);font-weight:600}
 .contact{margin:28px 16px 0;background:var(--green);color:#fff;border-radius:14px;padding:18px;border-top:6px solid var(--gold)}.contact h3{font:400 24px "Yatra One",Hind,serif;margin:0 0 6px}.contact p{margin:8px 0}.contact a:not(.btn){color:var(--gold);font-weight:700}.contact .acts a{color:var(--gold-ink)}.contact .acts a.alt{color:#fff}
 .cartbar{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
 .cartbar button,.send{display:flex;width:100%;max-width:640px;margin:0 auto;justify-content:space-between;align-items:center;border:0;border-radius:12px;background:var(--gold);color:var(--gold-ink);font:700 17px Hind,sans-serif;padding:13px 18px;cursor:pointer;text-decoration:none}
@@ -81,25 +90,29 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
 </style>
 </head>
 <body>
-<header><div class="wrap top">
+<header id="top"><div class="wrap top">
 <div><h1 id="shop"></h1><p class="sub" id="tag"></p></div>
 <div class="lang" role="group" aria-label="Language"><button data-l="hi">हिंदी</button><button data-l="en">English</button></div>
-</div><div class="wrap"><div class="trust" id="trust"></div><div class="acts"><a id="a-call" href="tel:+918707343361"></a><a id="a-wa" class="alt" href="https://wa.me/918707343361" target="_blank" rel="noopener"></a><a id="a-map" class="alt" href="https://maps.google.com/maps?cid=7870558262520224435" target="_blank" rel="noopener"></a></div></div></header>
+</div><div class="wrap"><div class="trust" id="trust"></div><div class="acts"><a id="a-call" href="tel:+918707343361"></a><a id="a-wa" class="alt" href="https://wa.me/918707343361" target="_blank" rel="noopener"></a><a id="a-map" class="alt" href="https://maps.google.com/maps?cid=7870558262520224435" target="_blank" rel="noopener"></a></div><nav class="nav" id="nav"></nav></div></header>
 <div class="bar"><div class="wrap">
 <input id="q" type="search" autocomplete="off">
 <div class="chips" id="chips"></div>
 </div></div>
 <main class="wrap" id="main"></main>
 <section class="wrap cust"><label for="cu2" id="l-cu2"></label><div class="crow"><input id="cu2" maxlength="80" autocomplete="off"><button class="add" id="cadd2"></button></div></section>
-<section class="wrap"><h2 id="h-rev"></h2>
+<section class="wrap" id="about"><h2 data-t="aboutH"></h2><div class="blk"><p class="kick" data-t="cat"></p><p data-t="aboutP"></p></div>
+<h2 data-t="glanceH"></h2><div class="list"><div class="row2"><b data-t="what"></b><span data-t="whatV"></span></div><div class="row2"><b data-t="loc"></b><span data-t="addr"></span></div><div class="row2"><b data-t="hoursH"></b><details class="hrs"><summary data-t="hrsAll"></summary><div id="days"></div></details></div></div>
+<h2 data-t="galH"></h2><div class="rail gal"><a href="https://lh3.googleusercontent.com/grass-cs/AABkmLdMXS3n1Q25opm5Mp6IjM9NJ7agorwXEEDVCTgupJxnHMTmjv2L5On9eIMuz41ELb-nMa2W01IauYrbr67gPzRV9ZJTBjC-OO-Ze2WSQTZy8cXIU3sZgQk0sBFdFfGxHaSOWRNwhDyD3ydZ=s0" target="_blank" rel="noopener"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLdMXS3n1Q25opm5Mp6IjM9NJ7agorwXEEDVCTgupJxnHMTmjv2L5On9eIMuz41ELb-nMa2W01IauYrbr67gPzRV9ZJTBjC-OO-Ze2WSQTZy8cXIU3sZgQk0sBFdFfGxHaSOWRNwhDyD3ydZ=w700" alt="Anshu Kirana Store photo 1" loading="lazy" onerror="this.parentNode.style.display='none'"></a><a href="https://lh3.googleusercontent.com/grass-cs/AABkmLcFsdAKTfyQcFMip58je8790TfjRABCSjs04u1krHHO1FJeF0oBS3CwMkCrrySYp9hPKllvaGica0-ieas6p_EQFtw729ew9iFZgXXuC-GxhCoiUlDQJwRPfLeywKvdbXaHXakDFB5vmTuw=s0" target="_blank" rel="noopener"><img src="https://lh3.googleusercontent.com/grass-cs/AABkmLcFsdAKTfyQcFMip58je8790TfjRABCSjs04u1krHHO1FJeF0oBS3CwMkCrrySYp9hPKllvaGica0-ieas6p_EQFtw729ew9iFZgXXuC-GxhCoiUlDQJwRPfLeywKvdbXaHXakDFB5vmTuw=w700" alt="Anshu Kirana Store photo 2" loading="lazy" onerror="this.parentNode.style.display='none'"></a></div></section>
+<section class="wrap" id="reviews"><h2 id="h-rev"></h2>
 <div class="score"><b>5.0</b><span class="stars" aria-hidden="true">★★★★★</span><small id="rcount"></small></div>
-<div class="rv"><span class="stars" aria-hidden="true">★★★★★</span><p>Best shop in this area, please visit this shop and get the goods at genuine rates. WhatsApp order is also acceptable.</p><small>Shahban Ali, on Google</small></div>
+<div id="revlist" class="rail" tabindex="0" role="region" aria-label="Google reviews"></div>
 <div class="rlinks"><a id="rall" href="https://maps.google.com/maps?cid=7870558262520224435" target="_blank" rel="noopener"></a><a id="rwrite" href="https://search.google.com/local/writereview?placeid=ChIJ3_li6RlFkTkRs5qILQrXOW0" target="_blank" rel="noopener"></a></div></section>
-<section class="wrap"><div class="contact"><h3 id="h-ct"></h3><p id="doubt"></p>
+<section class="wrap"><div class="cta"><h3 data-t="ctaH"></h3><p data-t="ctaP"></p><div class="acts"><a href="tel:+918707343361" data-t="call"></a><a class="alt" href="https://wa.me/918707343361" target="_blank" rel="noopener" data-t="wa"></a></div></div></section>
+<section class="wrap" id="contact"><div class="contact"><h3 id="h-ct"></h3><p id="doubt"></p>
 <p><b id="c-addr"></b><br><span id="c-near"></span></p>
 <p><span id="c-phl"></span><a href="tel:+918707343361">087073 43361</a></p><p id="c-hrs"></p>
 <div class="acts"><a class="btn" id="b-call" href="tel:+918707343361"></a><a class="btn alt" id="b-dir" href="https://maps.google.com/maps?cid=7870558262520224435" target="_blank" rel="noopener"></a></div></div></section>
-<footer class="foot"><a id="share" target="_blank" rel="noopener"></a><p id="url"></p><p id="copy" class="copy"></p></footer>
+<footer class="foot"><nav class="qlinks" id="qlinks"></nav><a id="share" target="_blank" rel="noopener"></a><p id="url"></p><p id="copy" class="copy"></p></footer>
 <div class="cartbar"><button id="open" disabled></button></div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="ct"><div class="panel">
@@ -121,6 +134,7 @@ label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
 var SHOP_PHONE = "918707343361"; // country code + number, no + or spaces
 var SHOP_EN = "Anshu Kirana Store", SHOP_HI = "अंशु किराना स्टोर";
 var SITE_URL = "https://anshukiranastore.github.io/home/";
+var SHEET_URL = ""; // paste your Google Sheet CSV link here to load the item list from the sheet
 // Product format: category | English | Hindi | unit
 var RAW = [
 "grain|Rice|चावल|1 kg","grain|Wheat atta|गेहूं का आटा|5 kg","grain|Besan|बेसन|500 g","grain|Suji|सूजी|500 g","grain|Poha|पोहा|500 g",
@@ -133,9 +147,17 @@ var RAW = [
 "dry|Almonds|बादाम|250 g","dry|Cashew|काजू|250 g","dry|Raisins|किशमिश|250 g",
 "care|Bathing soap|नहाने का साबुन|1 piece","care|Shampoo|शैम्पू|1 bottle","care|Toothpaste|टूथपेस्ट|1 tube",
 "home|Detergent powder|डिटर्जेंट पाउडर|1 kg","home|Dishwash bar|बर्तन धोने का साबुन|1 piece","home|Agarbatti|अगरबत्ती|1 packet"
-].map(function(s,i){var a=s.split("|");return{id:i,c:a[0],en:a[1],hi:a[2],u:a[3]}});
+].map(function(s){var a=s.split("|");return{id:slug(a[1]),c:a[0],en:a[1],hi:a[2],u:a[3]}});
 var CATS={all:["All","सभी"],grain:["Atta & rice","आटा, चावल"],dal:["Dal","दाल"],oil:["Oil & ghee","तेल, घी"],spice:["Masale & basics","मसाले"],dairy:["Dairy","डेयरी"],snack:["Snacks","नाश्ता"],dry:["Dry fruits","मेवे"],care:["Personal care","पर्सनल केयर"],home:["Household","घरेलू सामान"]};
+var BASE_RAW=RAW,BASE_CATS=CATS;
 var T={
+oos:["Out of stock","स्टॉक में नहीं"],loading:["Loading items…","सामान लोड हो रहा है…"],
+home:["Home","होम"],order:["Order","ऑर्डर"],aboutH:["About us","हमारे बारे में"],revs:["Reviews","रिव्यू"],contS:["Contact","संपर्क"],quick:["Quick links","क्विक लिंक"],
+cat:["Indian Grocery Shop","इंडियन ग्रोसरी शॉप"],
+aboutP:["Anshu Kirana Store – Trusted Since 1975. A trusted neighbourhood grocery and general store in Gorakhpur, Uttar Pradesh. We offer daily grocery items, rice, wheat, atta, pulses, cooking oils, spices, dairy products, biscuits, snacks, dry fruits, personal care products and household essentials. Located at Ramlila Maidan, Andhiyari Bagh, near Hariyali Marriage Hall, we serve customers in Gorakhnath, Andhiyari Bagh, Rajendra Nagar and nearby areas. We welcome in-store customers and also accept grocery orders through WhatsApp, with home delivery in our service areas. Visit us for quality products, reasonable prices and friendly service.","अंशु किराना स्टोर – 1975 से भरोसेमंद। गोरखपुर, उत्तर प्रदेश का भरोसेमंद मोहल्ले का किराना और जनरल स्टोर। हमारे यहां रोज़ का किराना, चावल, गेहूं, आटा, दालें, खाने के तेल, मसाले, डेयरी उत्पाद, बिस्किट, नमकीन, मेवे, पर्सनल केयर और घरेलू ज़रूरत का सामान मिलता है। रामलीला मैदान, अंधियारी बाग, हरियाली मैरिज हॉल के पास स्थित, हम गोरखनाथ, अंधियारी बाग, राजेंद्र नगर और आसपास के इलाकों के ग्राहकों की सेवा करते हैं। दुकान पर आने वाले ग्राहकों का स्वागत है, और हम WhatsApp पर भी ऑर्डर लेते हैं, सेवा क्षेत्र में होम डिलीवरी के साथ। अच्छा सामान, वाजिब दाम और अच्छे व्यवहार के लिए आइए।"],
+glanceH:["At a glance","एक नज़र में"],what:["What we do","हम क्या करते हैं"],whatV:["Indian Grocery Shop, Supermarket, General Store","इंडियन ग्रोसरी शॉप, सुपरमार्केट, जनरल स्टोर"],loc:["Location","पता"],hoursH:["Business hours","खुलने का समय"],hrsAll:["Monday–Sunday: 6am – 10pm (tap to see all days)","सोमवार–रविवार: सुबह 6 – रात 10 (सभी दिन देखने के लिए दबाएं)"],galH:["Our photo gallery","हमारी फोटो गैलरी"],
+ctaH:["Your next step starts here.","आपका अगला कदम यहीं से शुरू होता है।"],ctaP:["Tell us what you are looking for. We are here to help you get started.","बताइए आपको क्या चाहिए। हम आपकी मदद के लिए यहां हैं।"],
+more:["Show more reviews","और रिव्यू दिखाएं"],less:["Show fewer reviews","कम रिव्यू दिखाएं"],
 fee:["Home delivery: free on orders of ₹500 or more. Below ₹500, a delivery charge of ₹50 applies. No charge for pickup.","होम डिलीवरी: ₹500 या उससे ज़्यादा के ऑर्डर पर फ्री। ₹500 से कम पर ₹50 डिलीवरी चार्ज लगेगा। दुकान से लेने पर कोई चार्ज नहीं।"],
 feem:["Note: Delivery is free on orders of ₹500 or more, otherwise ₹50 delivery charge.","ध्यान दें: ₹500 या अधिक के ऑर्डर पर डिलीवरी फ्री, वरना ₹50 चार्ज।"],
 needaddr:["Please enter your delivery address.","कृपया डिलीवरी का पता लिखें।"],
@@ -160,19 +182,47 @@ function save(){try{localStorage.setItem("anshu-order",JSON.stringify({cart:cart
 function nameOf(p){return lang==="hi"?p.hi:p.en}
 function unitOf(p){return units[p.id]||p.u}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var REV=[["Shahban Ali","11 Dec 2026","Best shop in this area, please visit this shop and get the goods at genuine rates. WhatsApp order is also acceptable.",""],
+["Ravi Kumar","19 Oct 2026","Best shop for grocery items",""],
+["Shiv kumar Nishad","19 Oct 2026","सबसे अच्छी शॉप है इस एरिया मै","The best shop in this area"],
+["Vinita","18 Oct 2026","Best shop in for groceries",""],
+["A Google User","4 Oct 2026","Best shop for grocery",""],
+["Aman Kunar","3 Oct 2026","Best shop",""],
+["Amit Kumar","1 Oct 2026","Is area ki sbse acchi shop hai sari facility available hai","This is the best shop in this area, all facilities are available."],
+["VISHAL YADAV","28 Sep 2026","Best for groceries shopping",""],
+["Nitish singh","27 Sep 2026","Anshu kirana Store is best shop for grocery item and very nice behaviour",""],
+["Rachana Yadav","27 Sep 2026","Best shop near by Ram Lila Ground",""],
+["Rachana","27 Sep 2026","Best grocery shop in surajkund",""]];
+var AVC=["#2f6f4f","#b45309","#1d4ed8","#9d174d","#0f766e","#6d28d9"],revAll=false;
+function renderReviews(){var n=REV.length;
+ $("revlist").innerHTML=REV.slice(0,n).map(function(r,i){return '<div class="rc"><div class="av" style="background:'+AVC[i%AVC.length]+'" aria-hidden="true">'+esc(r[0].charAt(0).toUpperCase())+'</div><div><div class="who">'+esc(r[0])+'</div><div class="dt">'+r[1]+' · <span class="stars" aria-hidden="true">★★★★★</span></div><p>'+esc(r[2])+'</p>'+(r[3]?'<p class="tr">'+esc(r[3])+'</p>':'')+'</div></div>'}).join("");
+ }
+(function(){var r=$("revlist"),paused=false,t,acc=0,still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function pause(){paused=true;clearTimeout(t);t=setTimeout(function(){paused=false},3500)}
+ ["pointerdown","touchstart","wheel","focusin"].forEach(function(ev){r.addEventListener(ev,pause,{passive:true})});
+ r.addEventListener("mouseenter",function(){clearTimeout(t);paused=true});
+ r.addEventListener("mouseleave",function(){paused=false});
+ function step(){if(!paused&&!still&&r.scrollWidth>r.clientWidth){acc+=0.6;if(acc>=1){var m=Math.floor(acc);acc-=m;if(r.scrollLeft+r.clientWidth>=r.scrollWidth-2)r.scrollLeft=0;else r.scrollLeft+=m}}requestAnimationFrame(step)}
+ requestAnimationFrame(step)})();
+var DAYS=[["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],["सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार","रविवार"]];
+function links(){return [["top","home"],["main","order"],["about","aboutH"],["reviews","revs"],["contact","contS"]].map(function(a){return '<a href="#'+a[0]+'">'+L(a[1])+'</a>'}).join("")}
+function extra(){document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=L(e.dataset.t)});
+ var hl=lang==="hi"?"सुबह 6 – रात 10":"6am – 10pm";
+ $("days").innerHTML=DAYS[lang==="hi"?1:0].map(function(d){return '<div class="d"><span>'+d+'</span><span>'+hl+'</span></div>'}).join("");
+ $("nav").innerHTML=links();$("qlinks").innerHTML='<b>'+L("quick")+':</b>'+links()}
 function afterCustom(){save();renderBar();renderCart();if(!count())closeSheet()}
 function addCustom(v){v=(v||"").trim().slice(0,80);if(!v)return;custom.push(v);afterCustom()}
-function opts(p){var m=p.u.match(/^(\d+)\s*(kg|g|L|ml)$/);if(!m)return null;
+function opts(p){if(p.pr)return null;var m=p.u.match(/^(\d+)\s*(kg|g|L|ml)$/);if(!m)return null;
  var o=(m[2]==="L"||m[2]==="ml")?["250 ml","500 ml","1 L","2 L","5 L"]:(m[2]==="g"&&+m[1]<=100)?["50 g","100 g","250 g","500 g","1 kg"]:["250 g","500 g","1 kg","2 kg","5 kg"];
  if(o.indexOf(p.u)<0)o.push(p.u);return o}
-function unitHTML(p){var o=opts(p);if(!o)return '<small>'+p.u+'</small>';
+function unitHTML(p){var o=opts(p);if(!o)return '<small>'+p.u+(p.pr?' · ₹'+p.pr:'')+'</small>';
  return '<select class="unit" data-unit="'+p.id+'" aria-label="Pack size">'+o.map(function(x){return '<option'+(x===unitOf(p)?' selected':'')+'>'+x+'</option>'}).join("")+'</select>'}
 function count(){var n=0;for(var k in cart)n+=cart[k];return n+custom.length}
-function stepper(p){var q=cart[p.id]||0;
+function stepper(p){if(p.out)return '<span class="oos">'+L("oos")+'</span>';var q=cart[p.id]||0;
  if(!q)return '<button class="add" data-add="'+p.id+'">'+L("add")+'</button>';
  return '<div class="step"><button data-dec="'+p.id+'" aria-label="−">−</button><input type="number" inputmode="numeric" min="0" max="99" value="'+q+'" data-qty="'+p.id+'" aria-label="Quantity"><button data-add="'+p.id+'" aria-label="+">+</button></div>'}
 function rowHTML(p){return '<div class="row"><div class="nm"><b>'+nameOf(p)+'</b>'+unitHTML(p)+'</div>'+stepper(p)+'</div>'}
-function renderList(){
+function renderList(){if(loading&&!RAW.length){$("main").innerHTML='<p class="empty">'+L("loading")+'</p>';return}
  var q=$("q").value.trim().toLowerCase(), out="", any=false;
  Object.keys(CATS).filter(function(c){return c!=="all"&&(cat==="all"||cat===c)}).forEach(function(c){
   var ps=RAW.filter(function(p){return p.c===c&&(!q||p.en.toLowerCase().indexOf(q)>-1||p.hi.indexOf(q)>-1)});
@@ -188,7 +238,7 @@ function renderCart(){
  $("send").href="https://wa.me/"+SHOP_PHONE+"?text="+encodeURIComponent(message());
  $("addrbox").style.display=form.mode==="d"?"":"none";if(form.mode!=="d")$("err").hidden=true}
 function message(){
- var l=[L("hello"),""];cartItems().forEach(function(p,i){l.push((i+1)+". "+nameOf(p)+" – "+cart[p.id]+" × "+unitOf(p))});
+ var l=[L("hello"),""];cartItems().forEach(function(p,i){l.push((i+1)+". "+nameOf(p)+" – "+cart[p.id]+" × "+unitOf(p)+(p.pr?" (₹"+p.pr+" each)":""))});
  var n0=cartItems().length;custom.forEach(function(c,i){l.push((n0+i+1)+". "+c)});l.push("");if(form.name)l.push(L("nameL")+": "+form.name);
  l.push(form.mode==="d"?L("deliv"):L("pick"));
  if(form.mode==="d"){l.push(L("addrL")+": "+form.addr);l.push(L("feem"))}
@@ -198,7 +248,7 @@ function text(){
  $("ct").textContent=L("ct");$("l-nm").textContent=L("nm");$("l-mode").textContent=L("mode");$("m-d").textContent=L("d");$("m-p").textContent=L("p");
  $("l-ad").textContent=L("ad")+" *";$("fee").textContent=L("fee");$("l-cu").textContent=$("l-cu2").textContent=L("cust");$("cu").placeholder=$("cu2").placeholder=L("custph");$("cadd").textContent=$("cadd2").textContent=L("addc");$("send").textContent=L("send");$("note").textContent=L("note");$("clear").textContent=L("clear");
  document.documentElement.lang=lang;
- $("trust").innerHTML=["★ 5.0 · 88 "+L("grev"),L("since"),L("hrs")].map(function(x){return '<span>'+x+'</span>'}).join("");
+ renderReviews();extra();$("trust").innerHTML=["★ 5.0 · 88 "+L("grev"),L("since"),L("hrs")].map(function(x){return '<span>'+x+'</span>'}).join("");
  var ids={"a-call":"call","a-wa":"wa","a-map":"map","h-rev":"hrev","rcount":"rcount","rall":"rall","rwrite":"rwrite","h-ct":"hct","doubt":"doubt","c-addr":"addr","c-near":"near","c-phl":"phone","c-hrs":"hrs2","b-call":"call","b-dir":"map"};
  for(var k in ids)$(k).textContent=L(ids[k]);
  $("share").textContent=L("share");
@@ -211,8 +261,8 @@ document.addEventListener("click",function(e){
  var t=e.target.closest("[data-add],[data-dec],[data-cat],[data-l],[data-addq],[data-rmc]");if(!t)return;
  if(t.dataset.addq!==undefined){addCustom($("q").value);$("q").value="";renderList()}
  else if(t.dataset.rmc!==undefined){custom.splice(+t.dataset.rmc,1);afterCustom()}
- else if(t.dataset.add!==undefined)change(+t.dataset.add,1);
- else if(t.dataset.dec!==undefined)change(+t.dataset.dec,-1);
+ else if(t.dataset.add!==undefined)change(t.dataset.add,1);
+ else if(t.dataset.dec!==undefined)change(t.dataset.dec,-1);
  else if(t.dataset.cat){cat=t.dataset.cat;renderChips();renderList()}
  else if(t.dataset.l){lang=t.dataset.l;save();text()}});
 document.addEventListener("change",function(e){var t=e.target;
@@ -233,7 +283,33 @@ document.querySelectorAll('input[name="m"]').forEach(function(r){r.checked=r.val
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
 $("send").addEventListener("click",function(e){if(form.mode==="d"&&!(form.addr||"").trim()){e.preventDefault();$("err").textContent=L("needaddr");$("err").hidden=false;$("ad").focus()}});
 [["cu","cadd"],["cu2","cadd2"]].forEach(function(a){function go(){addCustom($(a[0]).value);$(a[0]).value=""}$(a[1]).onclick=go;$(a[0]).addEventListener("keydown",function(e){if(e.key==="Enter")go()})});
-text();
+var loading=!!SHEET_URL;
+function slug(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"item"}
+function csv(t){var r=[],row=[],f="",q=false;for(var i=0;i<t.length;i++){var c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===","){row.push(f);f=""}
+ else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);f="";r.push(row);row=[]}
+ else f+=c}
+ if(f||row.length){row.push(f);r.push(row)}return r}
+function fromSheet(t){var rows=csv(t.replace(/^\uFEFF/,""));if(rows.length<2)return null;
+ var h=rows[0].map(function(x){return x.trim().toLowerCase()});
+ var C={cat:h.indexOf("category"),cathi:h.indexOf("category_hi"),en:h.indexOf("item"),hi:h.indexOf("item_hi"),u:h.indexOf("unit"),pr:h.indexOf("price"),st:h.indexOf("in_stock")};
+ if(C.cat<0||C.en<0)return null;
+ var cats={all:BASE_CATS.all},items=[],seen={};
+ rows.slice(1).forEach(function(r){var g=function(k){return C[k]>=0&&r[C[k]]!==undefined?r[C[k]].trim():""};
+  var en=g("en"),ce=g("cat");if(!en||!ce)return;
+  var key=slug(ce);if(!cats[key])cats[key]=[ce,g("cathi")||ce];
+  var id=slug(en+" "+g("u")+" "+g("pr")),b=id,n=1;while(seen[id])id=b+"-"+(++n);seen[id]=1;
+  var pr=parseFloat(g("pr"));
+  items.push({id:id,c:key,en:en,hi:g("hi")||en,u:g("u")||"1 pc",pr:isNaN(pr)?0:pr,out:/^(no|n|0|false|out)/i.test(g("st"))})});
+ return items.length?{items:items,cats:cats}:null}
+function applyList(d){RAW=d.items;CATS=d.cats;
+ for(var k in cart)if(!RAW.some(function(p){return p.id===k&&!p.out}))delete cart[k];
+ if(!CATS[cat])cat="all";loading=false;save();renderChips();renderList();renderBar();renderCart()}
+function loadSheet(){if(!SHEET_URL)return;
+ try{var c=JSON.parse(localStorage.getItem("anshu-items")||"null");if(c&&c.items)applyList(c)}catch(e){}
+ fetch(SHEET_URL,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var d=fromSheet(t);if(!d)throw 0;try{localStorage.setItem("anshu-items",JSON.stringify(d))}catch(e){}applyList(d)}).catch(function(){if(loading){RAW=BASE_RAW;CATS=BASE_CATS;loading=false;renderChips();renderList()}})}
+text();loadSheet();
 </script>
 </body>
 </html>
